@@ -1,0 +1,78 @@
+{
+  "folders": [
+    {
+      "path": ".",
+      "name": "AI-Verifier"
+    },
+    {
+      "path": "../AI-TOOL",
+      "name": "AI-TOOL (Target)"
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "${workspaceFolder:AI-Verifier}/venv/Scripts/python.exe",
+    "python.terminal.activateEnvironment": true,
+    "editor.formatOnSave": true,
+    "[python]": {
+      "editor.defaultFormatter": "ms-python.python"
+    },
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/*.pyc": true,
+      "**/venv": true,
+      "**/tmpclaude-*": true,
+      "**/*.TM.blf": true,
+      "**/*.regtrans-ms": true
+    },
+    "markdown.preview.breaks": true
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.vscode-pylance",
+      "ms-python.debugpy",
+      "yzhang.markdown-all-in-one",
+      "bierner.markdown-mermaid"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Run Verifier",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder:AI-Verifier}/verifier.py",
+        "python": "${workspaceFolder:AI-Verifier}/venv/Scripts/python.exe",
+        "console": "integratedTerminal",
+        "cwd": "${workspaceFolder:AI-Verifier}",
+        "envFile": "${workspaceFolder:AI-Verifier}/.env",
+        "justMyCode": true
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Run Verifier",
+        "type": "shell",
+        "command": "${workspaceFolder:AI-Verifier}/venv/Scripts/python.exe",
+        "args": ["verifier.py"],
+        "options": {
+          "cwd": "${workspaceFolder:AI-Verifier}"
+        },
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "presentation": {
+          "reveal": "always",
+          "panel": "new",
+          "clear": true
+        },
+        "problemMatcher": []
+      }
+    ]
+  }
+}
