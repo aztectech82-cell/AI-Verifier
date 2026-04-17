@@ -27,6 +27,9 @@ class OpenRouterStack(BaseStack):
     def is_available(self) -> bool:
         return bool(self.api_key)
 
+    def status_message(self) -> str:
+        return "No OPENROUTER_API_KEY in .env. Free signup: https://openrouter.ai"
+
     def analyze(self, code: str, filename: str, persona_prompt: str) -> str:
         if not self.is_available():
             return "[OpenRouter] No OPENROUTER_API_KEY. Free signup: https://openrouter.ai"

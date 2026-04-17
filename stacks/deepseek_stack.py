@@ -13,6 +13,9 @@ class DeepSeekStack(BaseStack):
     def is_available(self) -> bool:
         return bool(self.api_key)
 
+    def status_message(self) -> str:
+        return "No DEEPSEEK_API_KEY in .env. Sign up at https://platform.deepseek.com"
+
     def analyze(self, code: str, filename: str, persona_prompt: str) -> str:
         if not self.is_available():
             return "[DeepSeek] No DEEPSEEK_API_KEY in .env"

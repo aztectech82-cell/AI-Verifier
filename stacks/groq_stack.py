@@ -26,6 +26,9 @@ class GroqStack(BaseStack):
     def is_available(self) -> bool:
         return bool(self.api_key)
 
+    def status_message(self) -> str:
+        return "No GROQ_API_KEY in .env. Free signup: https://console.groq.com"
+
     def analyze(self, code: str, filename: str, persona_prompt: str) -> str:
         if not self.is_available():
             return "[Groq] No GROQ_API_KEY. Free signup: https://console.groq.com"

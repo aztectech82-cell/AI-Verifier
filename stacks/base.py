@@ -11,3 +11,7 @@ class BaseStack(ABC):
     @abstractmethod
     def analyze(self, code: str, filename: str, persona_prompt: str) -> str:
         pass
+
+    @abstractmethod
+    def status_message(self) -> str:
+        pass
