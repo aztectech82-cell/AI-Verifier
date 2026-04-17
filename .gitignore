@@ -1,5 +1,8 @@
 # Secrets — never commit
 .env
+.env.bak
+.env.local
+.env.*.local
 
 # Python
 __pycache__/
